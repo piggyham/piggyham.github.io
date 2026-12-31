@@ -72,10 +72,22 @@ h1 span{font-size:.485em;letter-spacing:-.4px;font-weight:400;color:#d1e1f9}
 .heading{gap:20px;flex-wrap:wrap;margin-bottom:30px}
 h2{font-size:31px;line-height:1.35;letter-spacing:.4px}
 [data-label]:after{content:attr(data-label);font-size:19px;color:var(--muted);letter-spacing:0;margin-left:16px;font-weight:400}
-.filters{gap:6px}
-.filters button{font-size:14px;color:var(--muted);padding:8px 18px;border-radius:8px;white-space:nowrap}
-.filters button:hover,.outline:hover{background:var(--soft);color:var(--blue)}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+:root{--control-line:#a9bfdf;--action:#225fce}
+:root[data-dark]{--control-line:#526d95;--action:#2865d6}
+.filters{gap:10px}
+.filters button,.outline,#honors summary{
+ min-height:46px;padding:8px 15px;border:1px solid var(--control-line);border-radius:10px;
+ background:var(--panel);color:var(--ink);font-size:15px;font-weight:600;
+ box-shadow:0 2px 4px #1437690a;white-space:nowrap
+}
+.filters button{gap:8px}
+.filters svg,.outline svg{color:var(--blue)}
+.count{border-radius:20px;background:var(--soft);color:var(--blue);min-width:23px;line-height:23px;font-size:15px}
+.filters button:hover,.outline:hover,#honors summary:hover{border-color:var(--blue);background:var(--soft);color:var(--blue)}
+.filters button[aria-pressed=true],.toggleLabel{background:var(--action);border-color:var(--action);color:white}
+.filters [aria-pressed=true] svg{color:inherit}
+.filters [aria-pressed=true] .count{background:#ffffff38;color:white}
+.filters button:active,.outline:active{transform:translateY(1px)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{border-radius:15px;position:relative;border:1px solid var(--line);background:var(--panel);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 7px 28px -18px #0f294d2b;transition:transform .22s,box-shadow .22s}
 .card:hover{box-shadow:0 16px 36px -19px #092a5c4a;transform:translateY(-4px)}
@@ -95,12 +107,21 @@ h3{font-size:20px;line-height:1.45}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
 .tags span{padding:2px 10px;font-size:14px;background:var(--soft);color:var(--blue);border-radius:5px}
 .more{text-align:center;margin:28px auto 0}
-.outline{font-size:15px;border:1px solid var(--line);padding:10px 22px;border-radius:9px;background:var(--panel)}
-.archive{border-top:1px solid var(--line);margin-top:34px}
-summary{cursor:pointer;display:flex;justify-content:space-between;list-style:none;padding-top:22px;font-weight:600;gap:14px}
+.outline{padding-inline:24px;color:var(--blue)}
+.archive{margin-top:32px;border:1px solid var(--control-line);background:var(--panel);border-radius:14px}
+summary{cursor:pointer;display:flex;list-style:none;gap:16px;scroll-margin-top:12px}
 summary::-webkit-details-marker{display:none}
-details[open]>summary i{transform:rotate(45deg)}
-#papers,#skills{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
+.archive summary{padding:19px 24px;border-radius:13px;background:var(--soft);transition:background .18s}
+.archive[open] summary{border-radius:13px 13px 0 0;border-bottom:1px solid var(--line)}
+.sectionIcon{color:var(--blue);font-size:23px}
+.summaryText{flex:1;line-height:1.45}
+.summaryText strong{display:block;font-size:19px}
+.summaryText small{display:block;margin-top:4px;color:var(--muted);font-size:14px}
+.toggleLabel{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:9px 17px;border-radius:9px;min-height:44px;min-width:124px;white-space:nowrap;font-size:15px;font-weight:600}
+.archive summary:hover .toggleLabel{background:#164cae}
+details:not([open]) .toggleLabel span:nth-child(2),details[open] .toggleLabel span:first-child{display:none}
+details[open] .toggleLabel i,#honors details[open] i{transform:rotate(180deg)}
+#papers,#skills{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:24px}
 .entry h3{font-size:17px}
 .textlink{color:var(--blue);font-size:16px;font-weight:bold}
 #repos{display:grid;grid-template-columns:1fr 1fr;column-gap:50px}
@@ -121,7 +142,7 @@ time span{font-size:13px}
 .education p{margin-top:4px}
 .award{padding:11px 0;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);font-size:15px}
 .award span:last-child{color:var(--blue);font-size:14px;flex:none}
-#honors summary{font-size:14px;color:var(--muted);padding-top:18px}
+#honors summary{margin-top:16px;color:var(--blue);gap:9px;white-space:normal;text-align:center}
 footer{background:var(--nav);color:white;padding:48px 0 24px}
 footer p,footer h2:after,.base{color:#adc0dc}
 footer p{margin-top:12px}
@@ -150,7 +171,7 @@ dialog::backdrop{background:#040d21cc;backdrop-filter:blur(5px)}
 .stats small{color:var(--muted);display:block;margin:5px 0 0}
 [hidden]{display:none!important}
 :lang(en) [data-label]:after{display:none}
-html[lang=en] :is(p,nav a,#info li,.filters button,.btn){font-size:17px}
+html[lang=en] :is(p,nav a,#info li,.btn),html[lang=en] .filters button{font-size:17px}
 html[lang=en] h1{font-size:clamp(43px,4vw,61px);letter-spacing:-1px}
 html[lang=en] h1 span{letter-spacing:0;font-size:22px}
 html[lang=en] .bio{line-height:1.65}
@@ -159,6 +180,15 @@ html[lang=en] .bio{line-height:1.65}
  .bio{font-size:15px}.school{font-size:17px}
  .brand{font-size:21px}nav{gap:21px}.columns{gap:5%}
  .cardbody{padding:17px}.contactLinks{gap:15px}
+}
+@media(max-width:1000px){
+ .filters{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .filters button{padding-inline:6px;gap:6px}
+}
+@media(max-width:730px){
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters button{justify-content:flex-start;gap:9px;padding-inline:14px}
+ .count{margin-left:auto}
 }
 @media(max-width:920px){
  :root{--head:66px}
@@ -192,27 +222,40 @@ html[lang=en] .bio{line-height:1.65}
  .switch{gap:6px}.switch button{width:32px;height:32px}
  .zone{padding:34px 0}.heading{gap:17px;margin-bottom:18px}
  h2{font-size:24px}[data-label]:after{font-size:16px;margin-left:11px}
- .filters{gap:4px;width:100%;justify-content:space-between}
- .filters button{font-size:14px;padding:7px 12px}
  .cards,#repos,#papers,#skills{grid-template-columns:1fr}
  .cardbody{padding:18px}.card p{margin:7px 0 14px;font-size:14px}
- .archive{margin-top:23px}summary{padding-top:16px}
+ .archive{margin-top:23px}
+ .archive summary{display:grid;grid-template-columns:1fr auto;gap:10px;padding:16px}
+ .summaryText strong{font-size:16px}
+ .summaryText small{font-size:13px}
+ .sectionIcon{display:none}
+ .toggleLabel{padding:8px 10px;gap:4px;font-size:14px;min-width:98px}
+ #papers,#skills{padding:18px;gap:20px}
  .repo{padding:16px 0}.columns h2{margin-bottom:19px}
  .award{font-size:14px}.award span:last-child{font-size:13px}
  .modalHead{padding:10px 14px;gap:10px}.modalHead h2{font-size:18px}
  .modalBody{padding:14px}.contactLinks{gap:12px 16px;font-size:15px}
  .contactLinks a:first-child{width:100%;justify-content:start}
  .foot p{font-size:14px}
- html[lang=en] .filters button{font-size:15px;padding-inline:6px}
+ html[lang=en] .filters button{font-size:16px;padding-inline:10px;gap:6px}
  html[lang=en] .btn{font-size:15px;padding:0 11px}
  html[lang=en] .award{display:grid;gap:0}
  html[lang=en] h1{flex-wrap:wrap;font-size:36px}
 }
+@media(max-width:390px){
+ html[lang=en] .filters button{padding-inline:8px;gap:5px;font-size:15px}
+}
 @media(max-width:370px){
- .filters button{padding-inline:7px}.btn{padding-inline:11px}
+ .filters button,html[lang=en] .filters button{padding-inline:8px;gap:5px;font-size:14px}
+ .archive summary{padding:12px;gap:5px}
+ .toggleLabel{padding-inline:8px;min-width:94px}
+ .btn{padding-inline:11px}
  h1{font-size:35px}h1 span{font-size:18px}.brand{font-size:16px}
- html[lang=en] .filters{flex-wrap:wrap}html[lang=en] .actions{gap:5px}
+ html[lang=en] .actions{gap:5px}
  html[lang=en] .mail{display:none}.tools{gap:0}.tools>*{min-width:32px}
+}
+@media(max-width:350px){
+ html[lang=en] .filters svg{display:none}
 }
 .viewer,#info{min-width:0}
 #info{overflow-wrap:anywhere}

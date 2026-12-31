@@ -10,7 +10,12 @@ const icons={
  mail:'M3 5h18v14H3zM3 6l9 7 9-7',zoom:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
  play:'M6 3v18l15-9z',pause:'M5 3h5v18H5zM14 3h5v18h-5z',
  left:'M19 12H5m6-6-6 6 6 6',right:'M5 12h14m-6-6 6 6-6 6',ne:'M5 19 19 5M6 5h13v13',
- plus:'M4 12h16M12 4v16',close:'M5 5l14 14M19 5 5 19',tv:'M3 7h18v14H3zM7 2l5 5 5-5M8 12v3m8-3v3',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ robot:'M12 7V3H9M7 7h10q3 0 3 3v7q0 3-3 3H7q-3 0-3-3v-7q0-3 3-3zM1 12v4m22-4v4M9 12v3m6-3v3',
+ plane:'M21 3c-1-1-3 0-4 1l-5 5-8-2-2 2 7 4-3 4-3-.2L2 18l4 1 1 4 1.5-1.5-.3-3 4-3 4 7 2-2-2-8L21 7q2-3 0-4Z',
+ chip:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+ trophy:'M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v4m-5 2h10m-8 0v-2h6v2',
+ close:'M5 5l14 14M19 5 5 19',tv:'M3 7h18v14H3zM7 2l5 5 5-5M8 12v3m8-3v3',
  more:'M5 9l7 7 7-7',less:'M5 15l7-7 7 7'
 };
 function icon(k){
@@ -33,15 +38,24 @@ if(location.protocol==='file:'){
  $('#cv i').innerHTML=icon('ne');
 }
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+// Reveal the first entries when a disclosure is opened near the bottom of the screen.
+document.addEventListener('toggle',e=>{
+ const section=e.target;
+ if(section.matches('details[open]')&&section.getBoundingClientRect().top>innerHeight*.6){
+  section.scrollIntoView({block:'start'});
+ }
+},true);
 let wantsPlay=!reduce.matches&&!navigator.connection?.saveData, inView=true;
 function paintTheme(){
  document.documentElement.toggleAttribute('data-dark',dark);
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  label('#theme',dark?'浅色模式':'深色模式',dark?'Light mode':'Dark mode');
 }
+const categoryIcons=['grid','robot','plane','chip'];
+const byCategory=categories.map((_,i)=>projects.filter(p=>!i||p.cat===i||p.also===i));
 function renderCards(){
- $('#filters').innerHTML=categories.map((c,i)=>`<button data-cat="${i}" aria-pressed="${i===filter}">${t(...c)}</button>`).join('');
- const choices=projects.filter(p=>!filter||p.cat===filter||p.also===filter);
+ $('#filters').innerHTML=categories.map((c,i)=>`<button data-cat="${i}" aria-controls="cards" aria-pressed="${i===filter}">${icon(categoryIcons[i])}${t(...c)} <span class="count">${byCategory[i].length}</span></button>`).join('');
+ const choices=byCategory[filter];
  $('#cards').innerHTML=choices.slice(0,filter||expanded?choices.length:3).map(p=>`
   <article class="card">
    <div class="cover"><img loading="lazy" src="${img(p.cover||p.vids[0])}" alt="" width="760" height="428"><span class="playcircle">${icon('play')}</span></div>
@@ -49,12 +63,12 @@ function renderCards(){
    <p>${t(...p.summary)}</p>${tags(p)}</div></article>`).join('');
  $('.more').hidden=!!filter;
  $('#more').setAttribute('aria-expanded',expanded);
- $('#more').innerHTML=(expanded?t('收起项目','Show fewer'):t('查看全部 8 个项目','View all 8 projects'))+icon(expanded?'less':'more');
+ $('#more').innerHTML=(expanded?t('收起项目','Show fewer'):t(`查看全部 ${projects.length} 个项目`,`View all ${projects.length} projects`))+icon(expanded?'less':'more');
 }
 function tags(p){return '<div class="tags">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'}
 $('#filters').onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return;
- filter=+btn.dataset.cat;expanded=false;renderCards();$('#filters [aria-pressed=true]').focus({preventScroll:true});
+ filter=+btn.dataset.cat;expanded=filter===0;renderCards();$('#filters [aria-pressed=true]').focus({preventScroll:true});
 };
 $('#more').onclick=()=>{expanded=!expanded;renderCards();if(!expanded)$('#projects').scrollIntoView()};
 function renderList(list){return list.map(([a,b,c,d])=>`<article class="entry"><h3>${t(a,b)}</h3><p>${t(c,d)}</p></article>`).join('')}
@@ -71,7 +85,7 @@ function renderPage(){
  $('#repos').innerHTML=repos.map(([name,tech,zh,eng])=>`<a class="repo" href="${gh+name}" ${external}><strong>${name}</strong><span>${tech}</span><i>${icon('ne')}</i><p>${t(zh,eng)}</p></a>`).join('');
  const rows=honors.map(([a,b,c,d])=>`<div class="award"><span>${t(a,b)}</span><span>${t(c,d)}</span></div>`);
  const wasOpen=$('#honors details')?.open;
- $('#honors').innerHTML=rows.slice(0,6).join('')+`<details ${wasOpen?'open':''}><summary>${t('更多荣誉与资质','Additional honors and qualifications')}<i>${icon('plus')}</i></summary>`+rows.slice(6).join('')+'</details>';
+ $('#honors').innerHTML=rows.slice(0,6).join('')+`<details ${wasOpen?'open':''}><summary>${t('更多荣誉与资质','More honors and qualifications')}<i>${icon('more')}</i></summary>`+rows.slice(6).join('')+'</details>';
 }
 $('#theme').onclick=()=>{dark=!dark;paintTheme();storePref('theme',dark?'dark':'light')};
 $('#lang').onclick=()=>{en=!en;storePref('lang',en?'en':'zh');renderPage()};

@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://xuyuanxiang.me/">
 <meta property="og:image" content="https://xuyuanxiang.me/assets/img/share.jpg">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2.1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"徐元祥","alternateName":"Yuanxiang Xu","url":"https://xuyuanxiang.me/","affiliation":{"@type":"CollegeOrUniversity","name":"清华大学"},"sameAs":["https://github.com/piggyham","https://space.bilibili.com/396904410"]}</script>
 <script src="content.js" defer></script>
-<script src="main.js" defer></script>
+<script src="main.js?v=2.1" defer></script>
 </head>
 <body>
 <header>
@@ -76,9 +76,18 @@
   <h2 data-label="Selected Projects" data-en="Selected projects">代表项目</h2>
   <div id="filters" class="filters" role="group" aria-label="项目分类"></div>
  </div>
- <div id="cards" class="cards"></div>
+ <div id="cards" class="cards" aria-live="polite"></div>
  <div class="more"><button id="more" class="outline" aria-expanded="false" aria-controls="cards"></button></div>
- <details class="archive"><summary><span data-en="Research &amp; competition archive">其他科研与竞赛成果</span><i data-i="plus"></i></summary><div id="papers"></div></details>
+ <details class="archive">
+  <summary>
+   <i class="sectionIcon" data-i="trophy"></i>
+   <span class="summaryText"><strong data-en="Research &amp; competition archive">其他科研与竞赛成果</strong>
+    <small data-en="VR simulation, wireless communication, mathematical modeling and more">核工程 VR 仿真、无线通信、数学建模等</small>
+   </span>
+   <span class="toggleLabel"><span data-en="Explore">展开查看</span><span data-en="Collapse">收起</span><i data-i="more"></i></span>
+  </summary>
+  <div id="papers"></div>
+ </details>
 </section>
 <section class="zone white" id="code">
  <div class="wrap">
@@ -105,7 +114,16 @@
   </div>
   <div><h2 data-label="Honors" data-en="Honors &amp; qualifications">荣誉与资质</h2><div id="honors"></div></div>
  </div>
- <details class="archive"><summary><span data-en="Technical skills &amp; campus activities">专业技能与校园经历</span><i data-i="plus"></i></summary><div id="skills"></div></details>
+ <details class="archive">
+  <summary>
+   <i class="sectionIcon" data-i="cap"></i>
+   <span class="summaryText"><strong data-en="Technical skills &amp; campus activities">专业技能与校园经历</strong>
+    <small data-en="Programming, embedded hardware, robotics and student organizations">编程开发、嵌入式硬件、机器人与学生社团</small>
+   </span>
+   <span class="toggleLabel"><span data-en="Explore">展开查看</span><span data-en="Collapse">收起</span><i data-i="more"></i></span>
+  </summary>
+  <div id="skills"></div>
+ </details>
 </section>
 </main>
 <footer id="contact">
